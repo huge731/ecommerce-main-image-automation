@@ -1,0 +1,60 @@
+{
+  "version": "0.1",
+  "strategies": [
+    {
+      "strategy": "product_hero",
+      "category_fit": ["保温杯", "纸巾", "食品包装"],
+      "purchase_motivation": "一眼认出商品和品牌",
+      "visual_focus": "原始商品轮廓",
+      "composition": {"product_height_ratio": [0.58, 0.78], "text_zone": "upper_left", "background": "clean_contrast"},
+      "copy_plan": {"headline_max_chars": 8, "secondary_max_chars": 12, "one_evidence_tag": true},
+      "font_plan": {"headline": "sans_bold", "secondary": "sans", "min_readable_px": 22},
+      "generation_mode": {"model": "background_and_light_only", "composite": "product_text_logo_deterministic"},
+      "acceptance": {"sizes": [800, 375, 180, 120], "must_read": ["product_category", "brand_or_packaging_color"], "reject": ["product_hidden", "background_competes_with_packaging"]}
+    },
+    {
+      "strategy": "consumption_result",
+      "category_fit": ["食品", "饮料", "清洁", "护肤"],
+      "purchase_motivation": "先看到使用后的结果",
+      "visual_focus": "真实或明确标注的使用结果",
+      "composition": {"result_ratio": [0.35, 0.55], "product_height_ratio": [0.42, 0.68], "causal_relation": "product_to_result"},
+      "copy_plan": {"headline_max_chars": 8, "must_mark_simulation_without_real_sample": true},
+      "font_plan": {"headline": "sans_bold", "secondary": "sans", "min_readable_px": 22},
+      "generation_mode": {"model": "result_scene_only", "composite": "product_text_deterministic"},
+      "acceptance": {"sizes": [800, 375, 180], "must_read": ["result", "product_identity"], "reject": ["result_without_product_cause", "unverified_effect_claim"]}
+    },
+    {
+      "strategy": "action_scene",
+      "category_fit": ["早餐", "冲泡", "清洁", "穿戴", "收纳"],
+      "purchase_motivation": "看懂正在发生的使用动作",
+      "visual_focus": "动作线和商品接触关系",
+      "composition": {"action_direction": "toward_product_and_result", "product_must_remain_identifiable": true, "leave_copy_space": true},
+      "copy_plan": {"headline_max_chars": 8, "action_phrase_max_chars": 10},
+      "font_plan": {"headline": "sans_bold", "secondary": "sans", "min_readable_px": 22},
+      "generation_mode": {"model": "environment_and_action_only", "composite": "product_text_and_contact_shadow_deterministic"},
+      "acceptance": {"sizes": [800, 375, 180], "must_read": ["who_does_what", "product_contact"], "reject": ["hand_or_liquid_warp", "action_unclear", "product_obscured"]}
+    },
+    {
+      "strategy": "purchase_benefit",
+      "category_fit": ["纸巾", "坚果礼盒", "零食大礼包", "组合装"],
+      "purchase_motivation": "确认真实买到的数量和组合",
+      "visual_focus": "主商品与真实套装成员",
+      "composition": {"main_product_first": true, "members_grouped_by_purchase_relation": true, "count_source": "verified_facts_only"},
+      "copy_plan": {"headline_max_chars": 8, "quantity_must_be_fact_checked": true, "no_invented_gifts": true},
+      "font_plan": {"headline": "sans_bold", "secondary": "sans", "min_readable_px": 22},
+      "generation_mode": {"model": "background_only", "composite": "all_products_counts_text_deterministic"},
+      "acceptance": {"sizes": [800, 375, 180], "must_read": ["what_is_bought", "count_or_capacity"], "reject": ["ghost_member", "duplicate_count", "invented_gift"]}
+    },
+    {
+      "strategy": "trust_parameter",
+      "category_fit": ["食品营养", "家电容量", "日化规格", "材质与时长"],
+      "purchase_motivation": "快速确认一个可信参数",
+      "visual_focus": "商品第一锚点和一个第二参数锚点",
+      "composition": {"product_first": true, "one_primary_parameter": true, "unit_required": true},
+      "copy_plan": {"headline_max_chars": 8, "parameter_must_keep_original_unit": true},
+      "font_plan": {"headline": "sans_bold", "secondary": "sans", "min_readable_px": 22},
+      "generation_mode": {"model": "background_and_material_light_only", "composite": "parameter_text_deterministic"},
+      "acceptance": {"sizes": [800, 375, 180, 120], "must_read": ["number", "unit", "product_identity"], "reject": ["unit_missing", "parameter_covers_packaging", "unsupported_claim"]}
+    }
+  ]
+}

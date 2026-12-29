@@ -1,0 +1,9 @@
+{
+  "skill_id": "商品主图-跨平台",
+  "version": "0.6.0",
+  "channel": "preview",
+  "source_mode": "zipball",
+  "repo": "huge731/ecommerce-main-image-automation",
+  "ref": "main",
+  "required_file_count": 30
+}

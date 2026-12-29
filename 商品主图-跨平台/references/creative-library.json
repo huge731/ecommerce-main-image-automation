@@ -1,0 +1,156 @@
+{
+  "version": "0.1.0",
+  "evidence_note": "淘宝五类首屏的结构描述属于项目已记录观察。对消费者动机、视觉效果和设计方案的解释均为设计推断，匿名视觉评审不代表真实点击或成交。案例只抽取结构，不复用竞品图片、文案或商标。",
+  "dimensions": [
+    {
+      "id": "consumer_motivation",
+      "name": "消费者动机",
+      "cases": [
+        {"category": "纸巾", "observed": "首屏反复出现整箱、大包、抽数和家用实惠装信息", "design_inference": "先确认到手数量与家庭补货价值"},
+        {"category": "洗衣液", "observed": "首屏集中呈现去污、除菌、香味等功效标签", "design_inference": "先判断目标衣物问题是否有可信对应信息"},
+        {"category": "坚果礼盒", "observed": "首屏同时出现礼盒、罐数、重量和送礼场景", "design_inference": "同时确认礼赠体面度与实际内容"},
+        {"category": "保温杯", "observed": "单杯主体旁常见容量、材质和保温参数", "design_inference": "先识别杯型，再核对一个关键使用参数"},
+        {"category": "零食大礼包", "observed": "首屏常见混合品类、数量和送礼对象", "design_inference": "先看组合是否适合目标场景及收礼人"}
+      ],
+      "applicability": "购买理由或品类决策点明确，且能由商品事实支撑",
+      "counterexample": "把所有品类都写成便宜、好吃、送礼佳品，主图无法回答具体购买疑问",
+      "requirements": ["只设一个主购买动机", "purchase_reason 优先作为主标题语义", "第二信息只支持主动机"],
+      "acceptance": ["180px 下可用一句话说出主要购买理由", "理由与品类和已提供事实一致"]
+    },
+    {
+      "id": "category_characteristics",
+      "name": "品类特征",
+      "cases": [
+        {"category": "纸巾", "observed": "整箱、大包、抽数反复出现", "design_inference": "包装尺度和真实件数比虚构使用场景更能解释购买内容"},
+        {"category": "洗衣液", "observed": "包装占主位，功效词环绕", "design_inference": "容器轮廓与有依据的单一功效要同时清楚"},
+        {"category": "坚果礼盒", "observed": "礼盒正面、罐数、重量和节日场景并列", "design_inference": "礼盒外观和盒内实际组合需分别表达清楚"},
+        {"category": "保温杯", "observed": "杯型轮廓、金属质感及容量等参数重复出现", "design_inference": "杯身形态优先，参数作为次级识别点"},
+        {"category": "零食大礼包", "observed": "混合品类、数量与节日装饰密集", "design_inference": "用真实内容分组降低复杂组合的理解成本"}
+      ],
+      "applicability": "category 可映射到已研究品类，或用户提供的品类特征可核实",
+      "counterexample": "把洗衣液功效标签布局照搬到礼盒，或用场景道具改变商品真实形态",
+      "requirements": ["依据品类选择主视觉对象和证明信息", "不从类目名称臆造功效、规格或套装成员"],
+      "acceptance": ["品类主体仍可识别", "主要信息回答该品类常见购买疑问且有事实来源"]
+    },
+    {
+      "id": "reading_order",
+      "name": "阅读顺序",
+      "cases": [
+        {"category": "纸巾", "observed": "整箱或大包与抽数信息同屏", "design_inference": "先识别纸巾商品和包装，再读抽数或组合"},
+        {"category": "洗衣液", "observed": "包装主位，功效短标签围绕", "design_inference": "先认商品，再读一个有依据的功效"},
+        {"category": "坚果礼盒", "observed": "礼盒图形、罐数和重量并列", "design_inference": "先看礼盒和品牌，再核对内容数量"},
+        {"category": "保温杯", "observed": "单杯图与材质、容量、时长参数同屏", "design_inference": "先看杯型，再读一个参数及单位"},
+        {"category": "零食大礼包", "observed": "礼包与混合品类、数量、送礼对象同屏", "design_inference": "先认礼包，再看真实组合和适用场景"}
+      ],
+      "applicability": "搜索流首图、卡片缩略图和多信息商品",
+      "counterexample": "品牌、口号、数量和参数同等醒目，视线无法确定入口",
+      "requirements": ["建立商品识别→主购买理由→一项证明的顺序", "设置一个主标题和最多一个辅助信息组"],
+      "acceptance": ["180px 首先落在正确商品或主动机上", "缩略图无相互争抢的同级标题"]
+    },
+    {
+      "id": "composition",
+      "name": "构图",
+      "cases": [
+        {"category": "纸巾", "observed": "多包堆叠和整箱正面反复出现", "design_inference": "以真实组合分组展示，避免堆叠遮住包装识别"},
+        {"category": "洗衣液", "observed": "包装通常占主位", "design_inference": "瓶体作主锚点，功效标签留在不遮挡区域"},
+        {"category": "坚果礼盒", "observed": "礼盒与罐数并置", "design_inference": "礼盒主位，真实成员按购买关系分组"},
+        {"category": "保温杯", "observed": "单杯大图突出杯型", "design_inference": "保留杯身轮廓和开合结构，参数置于次焦点"},
+        {"category": "零食大礼包", "observed": "巨型礼包与多品类同屏", "design_inference": "用主包和少量真实成员建立组合关系，不扩增件数"}
+      ],
+      "applicability": "商品主体、结果场景或多件组合有明确空间关系",
+      "counterexample": "商品被标题遮住，或镜像、倒影、装饰被误看成套装成员",
+      "requirements": ["按实际商品轮廓动态留白", "数量和成员均来自已核实素材", "场景与商品因果关系清楚"],
+      "acceptance": ["180px 主体完整可辨", "375px 可核对成员关系且无关键遮挡"]
+    },
+    {
+      "id": "typography",
+      "name": "字体",
+      "cases": [
+        {"category": "纸巾", "observed": "抽数及家用组合信息频繁出现", "design_inference": "数字和单位用清晰无衬线字重，便于快速核对"},
+        {"category": "洗衣液", "observed": "功效短标签较多", "design_inference": "短标签统一字族和字重，避免多种字体暗示不同证据等级"},
+        {"category": "坚果礼盒", "observed": "礼盒正面和礼赠信息常见", "design_inference": "氛围字形只用于装饰，规格仍用易读字形"},
+        {"category": "保温杯", "observed": "容量、材质与时长为高频参数", "design_inference": "参数数字突出，单位与口径紧邻且不缩小成脚注噪声"},
+        {"category": "零食大礼包", "observed": "品类与数量信息密集", "design_inference": "减少字族和字重变化，给组合清单留出可读空间"}
+      ],
+      "applicability": "有标题、数字、单位、品牌或短标签的合成画面",
+      "counterexample": "用装饰字体承载容量或用超细小字隐藏参数口径",
+      "requirements": ["主标题使用清晰粗体，辅助信息使用清晰常规体", "数字和单位成组，包装原字不得由生成模型重绘"],
+      "acceptance": ["按 generic-strategy-configs 的最小可读字号检查", "180px 可辨标题，参数方案可读出数字和单位"]
+    },
+    {
+      "id": "color",
+      "name": "色彩",
+      "cases": [
+        {"category": "纸巾", "observed": "实惠装与数量信息突出", "design_inference": "用包装对比和明度层次支撑数量阅读，避免默认促销黄红"},
+        {"category": "洗衣液", "observed": "功效和香味词常与包装同屏", "design_inference": "背景色服务瓶体识别，不能把功效色当成实测效果"},
+        {"category": "坚果礼盒", "observed": "红金节日色常见", "design_inference": "仅在礼赠季节语境支持时使用节庆色，并保留品牌辨识"},
+        {"category": "保温杯", "observed": "金属质感及杯型常见", "design_inference": "以中性背景衬托材质高光，不夸大金属或涂层效果"},
+        {"category": "零食大礼包", "observed": "红橙与节日装饰密集且同质化", "design_inference": "从包装主色提取品牌辅助色，以明度和结构差异化"}
+      ],
+      "applicability": "背景、标签或品牌辅助色可调整，且包装主色已知",
+      "counterexample": "为了醒目套用高饱和促销色，与包装冲突或让背景先于商品被看见",
+      "requirements": ["优先从真实包装提取色彩关系", "检查文字对比和主体背景分离", "不以颜色暗示未经证实的效果"],
+      "acceptance": ["包装主色和轮廓清楚", "375px 与 180px 下文字对比可读且背景不竞争"]
+    },
+    {
+      "id": "memory_cue",
+      "name": "记忆点",
+      "cases": [
+        {"category": "纸巾", "observed": "整箱和大包的包装形态反复出现", "design_inference": "可用真实箱包轮廓或品牌色作识别线索"},
+        {"category": "洗衣液", "observed": "瓶体主位和短功效标签常见", "design_inference": "固定瓶型轮廓与一个可核验卖点比堆标签更易识别"},
+        {"category": "坚果礼盒", "observed": "礼盒图形和罐数组合反复出现", "design_inference": "品牌专属盒面符号与真实组合可形成记忆"},
+        {"category": "保温杯", "observed": "杯型轮廓和金属质感用于区分商品", "design_inference": "杯口、杯盖或把手等真实结构可作记忆锚点"},
+        {"category": "零食大礼包", "observed": "大礼包和混合品类重复出现", "design_inference": "品牌符号或真实组合秩序比增加零食更能区分方案"}
+      ],
+      "applicability": "已提供品牌色、包装符号、商品轮廓或 visual_memory",
+      "counterexample": "临时编造 Logo、吉祥物、包装图案或宣称独家记忆资产",
+      "requirements": ["优先复用用户提供的 visual_memory 和真实包装特征", "记忆点只服务商品识别和主购买理由"],
+      "acceptance": ["缩略图能复述一个具体视觉线索", "线索与真实商品一致且不遮挡包装"]
+    },
+    {
+      "id": "integration",
+      "name": "融合",
+      "cases": [
+        {"category": "纸巾", "observed": "箱包、数量和抽数常同时出现", "design_inference": "让数量标签贴合真实包装分组，不悬空漂浮"},
+        {"category": "洗衣液", "observed": "功效标签围绕包装", "design_inference": "标签与瓶体建立清晰指向，但不伪装成认证标识"},
+        {"category": "坚果礼盒", "observed": "礼盒和罐数并置", "design_inference": "以遮挡、尺度和接触阴影表现真实摆放关系"},
+        {"category": "保温杯", "observed": "杯体与场景和参数同屏", "design_inference": "统一光向和接触阴影，同时保持包装与参数文字清晰"},
+        {"category": "零食大礼包", "observed": "多个包装与礼包共同出现", "design_inference": "使用真实成员素材按前后层级组合，避免模型补造包装"}
+      ],
+      "applicability": "商品素材、场景、手部动作、文字或参数需要合成到同画面",
+      "counterexample": "商品悬浮、接触阴影方向错误、生成内容改写包装或新增成员",
+      "requirements": ["商品、Logo、文字、参数、数量确定性合成", "生成内容限于背景、光影和经允许的场景", "检查边缘、遮挡、接触关系和光向"],
+      "acceptance": ["375px 放大检查边缘和空间关系自然", "包装文字与成员数量可逐项核对"]
+    },
+    {
+      "id": "purchase_hook",
+      "name": "购买钩子",
+      "cases": [
+        {"category": "纸巾", "observed": "抽数、整箱和家用实惠装反复出现", "design_inference": "优先用已核实抽数、包数或规格回答到手内容"},
+        {"category": "洗衣液", "observed": "去污、除菌、香味等标签集中", "design_inference": "只采用事实资料支持的一个功效或参数"},
+        {"category": "坚果礼盒", "observed": "罐数、重量和送礼场景并列", "design_inference": "一个真实组合信息或送礼理由即可，不补节庆承诺"},
+        {"category": "保温杯", "observed": "容量、材质和保温时长常见", "design_inference": "选一个原口径参数并紧邻单位"},
+        {"category": "零食大礼包", "observed": "混合品类和数量常见", "design_inference": "用真实清单或件数回答组合价值，避免笼统全家欢"}
+      ],
+      "applicability": "存在经核实规格、数量、使用理由、结果或购买条件",
+      "counterexample": "把“除菌”“保温长效”等竞品页面词汇直接写成自家事实，或补造赠品折扣",
+      "requirements": ["优先采用 req.purchase_reason", "数字保留原单位和统计口径", "价格、赠品、功效及承诺必须有输入证据"],
+      "acceptance": ["主钩子具体、简短且可追溯到输入事实", "无未支持效果、价格或组合承诺"]
+    },
+    {
+      "id": "counterexamples",
+      "name": "反例",
+      "cases": [
+        {"category": "纸巾", "observed": "首屏有整箱、大包及抽数结构", "design_inference": "不可把画面中的重复包体或倒影误当实售件数"},
+        {"category": "洗衣液", "observed": "首屏有去污、除菌、香味等功效词", "design_inference": "曝光频繁不等于自家产品拥有对应效果证据"},
+        {"category": "坚果礼盒", "observed": "首屏常显示罐数、重量和礼盒", "design_inference": "不得凭礼盒画面推断盒内件数和克重"},
+        {"category": "保温杯", "observed": "首屏常显示容量、材质和时长", "design_inference": "不得借用其他杯型或参数作为本商品证明"},
+        {"category": "零食大礼包", "observed": "首屏品类多且节庆色密集", "design_inference": "不得让生成模型添加零食、赠品或节庆限定事实"}
+      ],
+      "applicability": "所有策略与品类，尤其涉及功效、参数、数量、价格和生成内容",
+      "counterexample": "把竞品首屏观察、匿名评审名次或设计推断写成商品证据、CTR 或销量结论",
+      "requirements": ["显式区分观察、设计推断和商品事实", "事实不足时保留为空或标记待补，不自动生成事实", "拒绝虚构成员、错单位、包装改写和绝对效果承诺"],
+      "acceptance": ["每条购买主张均可追溯到请求中已有证据", "所有策略拒绝条件均可回读并用于成图检查"]
+    }
+  ]
+}
